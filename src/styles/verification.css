@@ -1,0 +1,255 @@
+/* ============================================================
+   VERIFICATION PANELS — Sender Email & Domain Verification
+   ============================================================ */
+
+/* Spinning animation */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.spin { animation: spin 0.8s linear infinite; }
+
+/* Status icons */
+.icon--verified { color: #16a34a; }
+.icon--failed { color: #dc2626; }
+.icon--pending { color: #b96b31; }
+
+/* Badges */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
+  padding: 3px 10px; border-radius: 999px;
+  text-transform: uppercase;
+}
+.badge--verified {
+  background: rgba(22, 163, 74, 0.1); color: #15803d;
+  border: 1px solid rgba(22, 163, 74, 0.2);
+}
+.badge--pending {
+  background: rgba(185, 107, 49, 0.1); color: #b96b31;
+  border: 1px solid rgba(185, 107, 49, 0.2);
+}
+.badge--failed {
+  background: rgba(220, 38, 38, 0.1); color: #dc2626;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+/* Domain card badges */
+.domain-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
+  padding: 4px 12px; border-radius: 999px;
+  text-transform: uppercase; white-space: nowrap;
+}
+.domain-badge--verified {
+  background: rgba(22, 163, 74, 0.12); color: #15803d;
+  border: 1px solid rgba(22, 163, 74, 0.25);
+}
+.domain-badge--pending {
+  background: rgba(185, 107, 49, 0.1); color: #b96b31;
+  border: 1px solid rgba(185, 107, 49, 0.2);
+}
+.domain-badge--failed {
+  background: rgba(220, 38, 38, 0.1); color: #dc2626;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+/* Panel container */
+.verification-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 24px; padding: 32px;
+  display: grid; gap: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02), 0 2px 4px -1px rgba(0,0,0,0.01);
+  transition: box-shadow 0.3s ease;
+}
+.verification-panel:hover {
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.04), 0 4px 6px -2px rgba(0,0,0,0.02);
+}
+
+/* Panel header */
+.verification-panel__header {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; gap: 16px;
+}
+.verification-panel__title {
+  margin: 0 0 6px; font-size: 1.2rem; font-weight: 700;
+  display: flex; align-items: center; gap: 10px; color: var(--color-text);
+}
+.verification-panel__subtitle {
+  margin: 0; color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.5;
+}
+
+/* Button size modifier */
+.button--sm { padding: 7px 14px; font-size: 0.82rem; border-radius: 10px; }
+
+/* Callout info box */
+.verification-callout {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: rgba(185, 107, 49, 0.05);
+  border: 1px solid rgba(185, 107, 49, 0.15);
+  border-radius: 14px; padding: 14px 18px;
+  font-size: 0.88rem; color: #4a3520; line-height: 1.6;
+}
+.verification-callout__icon {
+  width: 22px; height: 22px;
+  background: rgba(185, 107, 49, 0.15); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700; color: #b96b31;
+  flex-shrink: 0; margin-top: 1px;
+}
+.verification-callout code {
+  background: rgba(185, 107, 49, 0.1); border-radius: 4px;
+  padding: 1px 5px; font-size: 0.85em; color: #8b5a22;
+}
+
+/* Verification form */
+.verification-form {
+  background: rgba(19, 34, 56, 0.02);
+  border: 1px dashed rgba(19, 34, 56, 0.12);
+  border-radius: 16px; padding: 20px;
+}
+.field__hint {
+  font-size: 0.78rem; color: var(--color-text-muted); font-weight: 400 !important;
+}
+.field__hint code {
+  background: rgba(19,34,56,0.06); border-radius: 4px; padding: 1px 4px; font-size: 0.9em;
+}
+
+/* Empty state */
+.empty-state { text-align: center; padding: 32px; color: var(--color-text-muted); }
+.empty-state__icon { margin: 0 auto 12px; display: block; opacity: 0.3; }
+.empty-state__hint { font-size: 0.85rem; margin-top: 4px; color: #7a8ea0; }
+
+/* ---- Sender Email List ---- */
+.sender-email-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sender-email-item {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; padding: 14px 18px;
+  background: #fff; border: 1px solid var(--color-border);
+  border-radius: 14px; transition: all 0.2s ease;
+}
+.sender-email-item:hover {
+  border-color: rgba(185, 107, 49, 0.25);
+  transform: translateY(-1px); box-shadow: 0 4px 12px rgba(185, 107, 49, 0.06);
+}
+.sender-email-item__left { display: flex; gap: 12px; align-items: flex-start; }
+.sender-email-item__email { font-weight: 600; font-size: 0.95rem; color: var(--color-text); }
+.sender-email-item__domain { font-size: 0.8rem; color: #7a8ea0; margin-top: 2px; }
+.sender-email-item__meta { font-size: 0.78rem; color: #16a34a; margin-top: 2px; }
+.sender-email-item__right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+/* ---- Domain Cards ---- */
+.domain-list { display: grid; gap: 16px; }
+.domain-card {
+  background: #fff; border: 1px solid var(--color-border);
+  border-radius: 18px; overflow: hidden; transition: all 0.25s ease;
+}
+.domain-card--verified {
+  border-color: rgba(22, 163, 74, 0.25); background: rgba(22, 163, 74, 0.02);
+}
+.domain-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
+.domain-card__header {
+  display: flex; justify-content: space-between;
+  align-items: center; gap: 12px; padding: 18px 22px;
+}
+.domain-card__info { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.domain-card__name { font-weight: 700; font-size: 1rem; color: var(--color-text); }
+.domain-card__meta { font-size: 0.78rem; color: #16a34a; }
+.domain-card__actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+/* DNS check result banner */
+.dns-result { margin: 0 22px 16px; border-radius: 12px; padding: 14px 18px; }
+.dns-result--pass {
+  background: rgba(22,163,74,0.07); border: 1px solid rgba(22,163,74,0.2);
+}
+.dns-result--pending {
+  background: rgba(185,107,49,0.05); border: 1px solid rgba(185,107,49,0.15);
+}
+.dns-result__checks { display: grid; gap: 6px; margin-bottom: 10px; }
+.dns-result__check { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; }
+.dns-result__msg { color: var(--color-text-muted); font-size: 0.82rem; }
+.dns-result__summary { font-size: 0.88rem; font-weight: 600; margin: 0; color: var(--color-text); }
+
+/* DNS Instructions */
+.dns-instructions {
+  border-top: 1px solid var(--color-border); padding: 22px;
+  background: rgba(250,248,245,0.6);
+}
+.dns-instructions__steps { display: grid; gap: 24px; }
+.dns-step { display: flex; gap: 16px; align-items: flex-start; }
+.dns-step__number {
+  width: 28px; height: 28px; flex-shrink: 0;
+  background: var(--color-primary); color: #fff; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700;
+}
+.dns-step__content { flex: 1; }
+.dns-step__content strong { display: block; margin-bottom: 6px; font-size: 0.95rem; }
+.dns-step__content p { margin: 0 0 12px; font-size: 0.87rem; color: var(--color-text-muted); }
+
+/* DNS Record block */
+.dns-record {
+  background: #fff; border: 1px solid rgba(19,34,56,0.1);
+  border-radius: 12px; padding: 14px; margin-top: 10px;
+}
+.dns-record__header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.dns-record__type {
+  background: rgba(185,107,49,0.1); color: #b96b31;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+  padding: 3px 8px; border-radius: 5px; text-transform: uppercase;
+}
+.dns-record__label { color: var(--color-text-muted); font-size: 0.82rem; }
+.dns-record__row { display: grid; gap: 10px; }
+.dns-record__field { display: grid; gap: 4px; }
+.dns-record__field-label {
+  font-size: 0.75rem; font-weight: 700; color: #677788;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.dns-record__value-row { display: flex; align-items: flex-start; gap: 6px; }
+.dns-record__code {
+  background: rgba(19,34,56,0.04); border: 1px solid rgba(19,34,56,0.08);
+  border-radius: 8px; padding: 8px 10px;
+  font-family: "SF Mono", Consolas, monospace; font-size: 0.8rem;
+  line-height: 1.4; color: #132238; flex: 1;
+  word-break: break-all; white-space: pre-wrap;
+}
+.dns-record__code--long { max-height: 100px; overflow-y: auto; }
+.copy-btn { width: 30px; height: 30px; flex-shrink: 0; margin-top: 4px; }
+
+/* DNS check status rows */
+.dns-checks-status { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--color-border); }
+.dns-checks-status h5 {
+  margin: 0 0 10px; font-size: 0.82rem;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-muted);
+}
+.dns-check-row {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.88rem; padding: 6px 0; border-bottom: 1px solid rgba(19,34,56,0.05);
+}
+.dns-check-time { margin-left: auto; font-size: 0.78rem; color: var(--color-text-muted); }
+
+/* Footer hint */
+.dns-instructions__footer {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin-top: 20px; padding: 12px 16px;
+  background: rgba(185,107,49,0.05);
+  border: 1px solid rgba(185,107,49,0.12);
+  border-radius: 10px; font-size: 0.85rem; color: #5a4020;
+}
+
+/* SMTP profile verification status in the item list */
+.smtp-verified-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.7rem; font-weight: 700;
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(22,163,74,0.1); color: #15803d;
+  border: 1px solid rgba(22,163,74,0.2);
+}
+.smtp-unverified-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.7rem; font-weight: 700;
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(185,107,49,0.08); color: #b96b31;
+  border: 1px solid rgba(185,107,49,0.15);
+}
