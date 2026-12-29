@@ -1,0 +1,21 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: frontend-deployment
+  labels:
+    app: test
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: test
+  template:
+      metadata:
+        labels:
+          app: test
+      spec:
+        containers:
+        - name: frontend
+          image: ravinarawal/mailforgefrontend
+          ports:
+          - containerPort: 5173
