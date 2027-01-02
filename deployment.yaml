@@ -3,16 +3,16 @@ apiVersion: apps/v1
 metadata:
   name: frontend-deployment
   labels:
-    app: frontend
+    app: front
 spec:
   replicas: 5
   selector:
     matchLabels:
-      app: frontend
+      app: front
   template:
       metadata:
         labels:
-          app: frontend
+          app: front
       spec:
         containers:
         - name: frontend
